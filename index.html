@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABP Master Quiz - Trải nghiệm phân loại A-B-P đỉnh cao</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hạt phát sáng nền (Glow effects) -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo" id="btn-home">
+        <span class="logo-icon">🎯</span>
+        <span class="logo-text">ABP <span class="logo-highlight">Master</span></span>
+      </div>
+      <div class="header-status hidden" id="header-status">
+        <span class="badge badge-situation" id="current-situation-badge">Bán hàng</span>
+        <button class="btn btn-outline" id="btn-quit">Thoát</button>
+      </div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <main class="main-content">
+
+      <!-- SCREEN 1: Chọn Tình Huống -->
+      <section id="screen-situation" class="screen active">
+        <div class="intro-section">
+          <h1 class="title-main">Rèn Luyện Tư Duy Phân Biệt <span class="text-gradient">A - B - P</span></h1>
+          <p class="subtitle">Trở thành master quản trị và giải quyết vấn đề bằng cách phân loại chuẩn xác:</p>
+          
+          <div class="abp-guide-cards">
+            <div class="abp-guide-card guide-a">
+              <div class="guide-badge">A</div>
+              <h3>Hiện trạng (Cái hố)</h3>
+              <p>Các vấn đề, nỗi đau, thói quen sai lầm hoặc thực trạng bế tắc hiện tại.</p>
+            </div>
+            <div class="abp-guide-card guide-b">
+              <div class="guide-badge">B</div>
+              <h3>Đích đến (Tương lai)</h3>
+              <p>Mục tiêu định lượng, kết quả lý tưởng và trạng thái thành công mong muốn.</p>
+            </div>
+            <div class="abp-guide-card guide-p">
+              <div class="guide-badge">P</div>
+              <h3>Path (Giải pháp)</h3>
+              <p>Hành động cụ thể, quy trình, mô hình và công cụ để đi từ A đến B.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="selection-section">
+          <h2 class="title-section">Chọn một tình huống để bắt đầu:</h2>
+          <div class="situation-grid" id="situation-list">
+            <!-- Sẽ được render tự động từ JS -->
+          </div>
+        </div>
+
+        <!-- BẢNG LỊCH SỬ CHƠI -->
+        <div class="history-section glass-card" id="history-section-container">
+          <div class="history-header">
+            <h3 class="history-section-title">📊 Lịch Sử Rèn Luyện</h3>
+            <button class="btn btn-outline btn-sm" id="btn-clear-history">Xóa lịch sử</button>
+          </div>
+          <div class="history-table-container">
+            <table class="history-table" id="history-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Tình huống</th>
+                  <th>Kết quả</th>
+                  <th>Số lần Reset</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Sẽ được chèn tự động bằng JS -->
+              </tbody>
+            </table>
+            <div class="no-history-text" id="no-history-text">
+              Bạn chưa có lượt chơi nào. Hãy chọn một tình huống phía trên để bắt đầu rèn luyện!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Giao Diện Chơi Quiz -->
+      <section id="screen-quiz" class="screen hidden">
+        <!-- Tiến trình toàn cục (Global Progress Bar) -->
+        <div class="global-progress-container">
+          <div class="global-progress-track">
+            <div class="progress-bar-fill" id="global-progress-fill"></div>
+          </div>
+          <div class="round-nodes">
+            <div class="round-node" id="node-r1" data-round="1">
+              <div class="node-circle">1</div>
+              <span class="node-label">Round 1</span>
+            </div>
+            <div class="round-node" id="node-r2" data-round="2">
+              <div class="node-circle">2</div>
+              <span class="node-label">Round 2</span>
+            </div>
+            <div class="round-node" id="node-r3" data-round="3">
+              <div class="node-circle">3</div>
+              <span class="node-label">Round 3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tiến trình chi tiết của Round hiện tại -->
+        <div class="round-detail-header">
+          <h2 class="round-title" id="current-round-title">Round 1: Khởi động</h2>
+          <span class="question-counter" id="question-counter">Câu hỏi 1 / 5</span>
+        </div>
+        <div class="local-progress-bar">
+          <div class="local-progress-fill" id="local-progress-fill" style="width: 20%;"></div>
+        </div>
+
+        <!-- Thẻ chứa câu hỏi (Glassmorphism Question Card) -->
+        <div class="question-card">
+          <div class="question-quote-icon">“</div>
+          <p class="question-text" id="question-text">
+            Đang tải câu hỏi...
+          </p>
+        </div>
+
+        <!-- Các nút lựa chọn A - B - P -->
+        <div class="selection-grid">
+          <button class="choice-btn btn-a" data-choice="A">
+            <div class="choice-badge">A</div>
+            <div class="choice-info">
+              <span class="choice-title">Hiện trạng</span>
+              <span class="choice-desc">Cái hố / Nỗi đau hiện tại</span>
+            </div>
+            <div class="choice-hover-border"></div>
+          </button>
+
+          <button class="choice-btn btn-b" data-choice="B">
+            <div class="choice-badge">B</div>
+            <div class="choice-info">
+              <span class="choice-title">Đích đến</span>
+              <span class="choice-desc">Mục tiêu / Tương lai mong muốn</span>
+            </div>
+            <div class="choice-hover-border"></div>
+          </button>
+
+          <button class="choice-btn btn-p" data-choice="P">
+            <div class="choice-badge">P</div>
+            <div class="choice-info">
+              <span class="choice-title">Path (Giải pháp)</span>
+              <span class="choice-desc">Cách đi / Hành động / Quy trình</span>
+            </div>
+            <div class="choice-hover-border"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Phản hồi cuối Round (Feedback Screen) -->
+      <section id="screen-feedback" class="screen hidden">
+        <div class="feedback-header glass-card">
+          <div class="feedback-result-icon" id="feedback-result-icon">🎉</div>
+          <h2 class="feedback-result-title" id="feedback-result-title">Vượt Qua Thử Thách!</h2>
+          <p class="feedback-result-desc" id="feedback-result-desc">Bạn đã trả lời đúng tất cả các câu hỏi trong Round này.</p>
+        </div>
+
+        <!-- Danh sách câu hỏi kèm giải thích trong Round -->
+        <div class="feedback-history">
+          <h3 class="history-title">Xem lại chi tiết bài làm:</h3>
+          <div class="history-list" id="feedback-history-list">
+            <!-- Sẽ được chèn tự động bằng JS -->
+          </div>
+        </div>
+
+        <!-- Nút hành động cuối màn hình -->
+        <div class="feedback-actions">
+          <button class="btn btn-primary" id="btn-feedback-action">Tiếp tục sang Round tiếp theo</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Chiến Thắng Chung Cuộc (Victory Screen) -->
+      <section id="screen-victory" class="screen hidden">
+        <div class="victory-card glass-card">
+          <div class="trophy-container">🏆</div>
+          <div class="victory-rank" id="victory-rank">Bậc thầy ABP</div>
+          <h1 class="victory-title text-gradient">CHIẾN THẮNG CHUNG CUỘC!</h1>
+          <p class="victory-subtitle">Bạn đã xuất sắc vượt qua toàn bộ các thử thách phân biệt A - B - P của tình huống <span class="logo-highlight" id="victory-situation-name">Bán hàng</span>.</p>
+          
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-val" id="stat-total-correct">30 / 30</span>
+              <span class="stat-lbl">Câu hỏi đúng</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-reset-count">0</span>
+              <span class="stat-lbl">Lần Reset</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">100%</span>
+              <span class="stat-lbl">Độ chính xác</span>
+            </div>
+          </div>
+
+          <div class="victory-actions">
+            <button class="btn btn-primary" id="btn-victory-restart">Chọn tình huống khác</button>
+            <button class="btn btn-outline" id="btn-victory-replay">Chơi lại tình huống này</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 ABP Master Quiz. Hệ thống rèn luyện tư duy thực chiến.</p>
+    </footer>
+  </div>
+
+  <!-- CDN Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
